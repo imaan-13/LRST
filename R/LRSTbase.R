@@ -63,6 +63,8 @@ gen.fun.dep = function(xm, xs, corln, Sigma){
 #' Converts continuous longitudinal outcomes into discrete bins based on their mean and standard deviation at each time point.
 #'
 #' @param X Longitudinal Data with continuous outcomes
+#' @param xm Mean matrix of placebo
+#' @param xs Standard deviation Matrix
 #'
 #' @return Longitudinal Data with discretized outcomes
 #'
@@ -78,7 +80,7 @@ gen.fun.dep = function(xm, xs, corln, Sigma){
 #'   c(0, 10.27, 12.85, 14.95, 15.35, 16.87, 18.19)
 #' ))
 #' N = 100 # Total Number of Patients
-#' nx = 2/5*N # Niumber of patients in Placebo
+#' nx = 2/5*N # Number of patients in Placebo
 #' ny = 3/5*N # Number of patients in Treatment
 #' K = 2 # Number of Outcomes
 #' T = 6 # Number of visits other than baseline
@@ -101,7 +103,7 @@ gen.fun.dep = function(xm, xs, corln, Sigma){
 #' }
 #' X_c = X_placebo
 #' Y_c = X_dose_1
-#' X_d = discretize(X_c)
+#' discretize(X_c)
 #' @export
 
 discretize = function(X){

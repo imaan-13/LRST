@@ -8,6 +8,10 @@ discretize(X)
 }
 \arguments{
 \item{X}{Longitudinal Data with continuous outcomes}
+
+\item{xm}{Mean matrix of placebo}
+
+\item{xs}{Standard deviation Matrix}
 }
 \value{
 Longitudinal Data with discretized outcomes
@@ -27,7 +31,7 @@ xs = t(cbind(
   c(0, 10.27, 12.85, 14.95, 15.35, 16.87, 18.19)
 ))
 N = 100 # Total Number of Patients
-nx = 2/5*N # Niumber of patients in Placebo
+nx = 2/5*N # Number of patients in Placebo
 ny = 3/5*N # Number of patients in Treatment
 K = 2 # Number of Outcomes
 T = 6 # Number of visits other than baseline
@@ -50,5 +54,5 @@ for(i in 1:ny){
 }
 X_c = X_placebo
 Y_c = X_dose_1
-X_d = discretize(X_c)
+discretize(X_c)
 }
