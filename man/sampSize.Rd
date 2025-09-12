@@ -22,8 +22,37 @@ sampSize(pi, xm, ym, alpha, C, D, lambda)
 \item{lambda}{nx/ny where nx and ny are number of patients in the placebo and treatment groups respectively}
 }
 \value{
-Minimum Sample Size
+A numeric value giving the estimated minimum total sample size required to achieve the specified power.
 }
 \description{
 Computes the minimum total sample size required to achieve a given theoretical power for a multivariate longitudinal study using the Gaussianity assumption.
+}
+\examples{
+N = 500 # Total Number of Patients
+nx = 2/5*N # Number of patients in Placebo
+ny = 3/5*N # Number of patients in Treatment
+K = 2 # Number of Outcomes
+T = 6 # Number of visits other than baseline
+
+xm = -t(cbind(c(0, 0.738, 1.313, 3.109, 4.525, 5.864, 7.338),
+          c(0, 0.668, 3.975, 5.931, 8.259, 11.989, 13.976)))
+
+xs = t(cbind(c(0, 4.79, 5.43, 6.54, 7.37, 8.15, 9.11),
+          c(0, 10.27, 12.85, 14.95, 15.35, 16.87, 18.19)))
+
+alpha=1
+beta=1
+effect_size_1 = 2.21*alpha/6
+effect_size_2 = 5.38*beta/6
+
+ym = xm + t(cbind(c(0,(rep(effect_size_1,6))), c(0,(rep(effect_size_2,6)))))
+C = matrix(rnorm(T^2), nrow = T)
+D = matrix(rnorm(T^2), nrow = T)
+
+pi=0.8
+alpha=0.05
+lambda=nx/ny
+
+sampSize(pi,xm,ym,alpha,C,D,lambda)
+
 }

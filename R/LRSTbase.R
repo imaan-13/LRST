@@ -10,7 +10,7 @@ utils::globalVariables(c("Subject", "Treatment", "xm", "xs", "prob", "rt2d"))
 #' @param corln Correlation matrix between the outcomes.
 #' @param Sigma Covariance Matrix for Random Effect
 #'
-#' @return Longitudinal Data with multiple outcomes
+#' @return A numeric matrix of size K × T containing simulated longitudinal outcomes. Each row represents a single outcome, and each column represents a time point. Values incorporate both the specified mean trajectory and the variability from both correlated outcomes and subject-level random effects. The output is cumulative over time, simulating the progression of outcomes across visits.
 #' @details This function is used inside a for-loop to simulate repeated measures per subject
 #'
 #' @examples
@@ -66,11 +66,10 @@ gen.fun.dep = function(xm, xs, corln, Sigma){
 #' @param xm Mean matrix of placebo
 #' @param xs Standard deviation Matrix
 #'
-#' @return Longitudinal Data with discretized outcomes
+#' @return A numeric array of the same size as X, with values 0–4 indicating bins relative to the mean ± SD at each time point. Baseline (first time point) is preserved.
 #'
 #' @examples
 #' library(MASS)
-#' library(dplyr)
 #' xm = -t(cbind(
 #'   c(0, 0.738, 1.313, 3.109, 4.525, 5.864, 7.338),
 #'   c(0, 0.668, 3.975, 5.931, 8.259, 11.989, 13.976)
@@ -103,10 +102,11 @@ gen.fun.dep = function(xm, xs, corln, Sigma){
 #' }
 #' X_c = X_placebo
 #' Y_c = X_dose_1
-#' discretize(X_c)
+#' X_d = discretize(X_c,xm,xs)
+#' X_d[,,1] # show first timepoint (you can inspect the full array in practice)
 #' @export
 
-discretize = function(X){
+discretize = function(X,xm,xs){
   X1 = X
   for(k in 1:dim(X)[2]){
     for(i in 2:dim(X)[3]){

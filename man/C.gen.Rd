@@ -18,7 +18,7 @@ C.gen(xm, ym, xs, corr = 0.5, n.iter = 1000)
 \item{n.iter}{Number of iterations}
 }
 \value{
-C: Theoretical C under Gaussianity Assumption, D: Theoretical D under Gaussianity assumption
+C: Theoretical covariance matrix for the placebo group , D: Theoretical covariance matrix for the treatment group
 }
 \description{
 Computes the theoretical covariance matrices \eqn{\mathbf{C}}and \eqn{\mathbf{D}} for multivariate longitudinal data under the Gaussianity assumption. These matrices are essential for power calculations in longitudinal rank sum tests.

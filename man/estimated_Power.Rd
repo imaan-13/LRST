@@ -16,7 +16,8 @@ patients in the placebo group, K is the number of outcomes, and T is the number 
 patients in the treatment group, K is the number of outcomes, and T is the number of time points}
 }
 \value{
-Estimated Power from the data
+A numeric value between 0 and 1 representing the estimated power of the longitudinal rank sum test,
+calculated directly from the observed data.
 }
 \description{
 Estimates the power of the longitudinal rank sum test using observed data instead of theoretical assumptions. Combines ranks and covariance estimation to calculate the test statistic.

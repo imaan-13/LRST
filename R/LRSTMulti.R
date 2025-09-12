@@ -10,9 +10,11 @@
 #' patients in the \eqn{i^{th}} treatment arm, K is the number of outcomes, and T is the number of time points.
 #'
 #' @return A list containing:
-#' \item{p}{The computed p-value}
-#' \item{v}{Proportion of times  higher dose was selected}
-#' \item{T}{Final test Statistic}
+#' \describe{
+#'   \item{p}{Estimated p-value for the test, computed via simulation.}
+#'   \item{v}{Index (or indices) of the treatment arm(s) with the highest test statistic.}
+#'   \item{T}{Final test statistic value used to compare arms against placebo.}
+#'   }
 #' @examples
 #' library(MASS)
 #' xm = -t(cbind(c(0, 0.738, 1.313, 3.109, 4.525, 5.864, 7.338),
@@ -70,10 +72,6 @@ lrst.MultiArm = function(X_c, Y){
   lambda_x = nx/N
   lambda_y = n/N
 
-  # lambda_yx = ny/N_1
-  # lambda_zx = nz/N_2
-
-  # alpha = 1 + n/nx
 
   v=0
 

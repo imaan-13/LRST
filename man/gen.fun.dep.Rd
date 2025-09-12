@@ -16,7 +16,7 @@ gen.fun.dep(xm, xs, corln, Sigma)
 \item{Sigma}{Covariance Matrix for Random Effect}
 }
 \value{
-Longitudinal Data with multiple outcomes
+A numeric matrix of size K × T containing simulated longitudinal outcomes. Each row represents a single outcome, and each column represents a time point. Values incorporate both the specified mean trajectory and the variability from both correlated outcomes and subject-level random effects. The output is cumulative over time, simulating the progression of outcomes across visits.
 }
 \description{
 Simulates repeated measures for multiple outcomes across time points per subject, incorporating outcome correlations and random effects.

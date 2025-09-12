@@ -16,7 +16,7 @@ theta.bar.theo(xm, ym, xs, n.iter = 1000)
 \item{n.iter}{Number of iterations}
 }
 \value{
-A numeric scalar giving the theoretical relative treatment effect size
+A numeric value representing the theoretical relative treatment effect size between treatment and placebo.
 \eqn{\bar{\theta}} under Gaussianity assumption.
 }
 \description{

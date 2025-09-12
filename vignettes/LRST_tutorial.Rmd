@@ -31,7 +31,7 @@ The `lrst.2arm` function perform LRST on placebo and treatment data, while the `
 # Simulated Data Generation
 
 
-The below code generates the mean and standard deviation curves for the plaecbo group. The numbers are taken from the BAPI 302 trial.
+The below code generates the mean and standard deviation curves for the placebo group. The numbers are taken from the BAPI 302 trial.
 ```{r placebo}
 xm = -t(cbind(c(0, 0.738, 1.313, 3.109, 4.525, 5.864, 7.338),
               c(0, 0.668, 3.975, 5.931, 8.259, 11.989, 13.976)))
@@ -39,18 +39,17 @@ xm = -t(cbind(c(0, 0.738, 1.313, 3.109, 4.525, 5.864, 7.338),
 xs = t(cbind(c(0, 4.79, 5.43, 6.54, 7.37, 8.15, 9.11),
              c(0, 10.27, 12.85, 14.95, 15.35, 16.87, 18.19)))
 ```
-Now let's provide the dimentions for the simulation.
+Now let's provide the dimensions for the simulation.
 
 ```{r Dimension}
 N = 500 # Total Number of Patients
-nx = 2/5*N # Niumber of patients in Placebo
+nx = 2/5*N # Number of patients in Placebo
 ny = 3/5*N # Number of patients in Treatment
 K = 2 # Number of Outcomes
 T = 6 # Number of visits other than baseline
 ```
 
 Let's define the temporal covariance structure for the two outcomes.Suppose the correlation between the outcomes is 0.5.
-
 
 ```{r Covariance}
 sigma_u <- c(3.477, 7.232) # Random Effect Standard Deviation for Outcomes 
@@ -96,8 +95,6 @@ Y_c = X_dose_1
 dim(X_c)
 dim(Y_c)
 ```
-
-
 
 Let's perform LRST on the generated data.
 

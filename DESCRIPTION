@@ -14,7 +14,7 @@ Imports:
   lme4,
   tidyr,
   nparLD,
-  MASS,
+  MASS
 Suggests: 
     knitr,
     rmarkdown,
