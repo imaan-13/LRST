@@ -14,7 +14,7 @@ patients in the placebo gorup, K is the number of outcomes, and T is the number 
 patients in the treatment gorup, K is the number of outcomes, and T is the number of time points}
 }
 \value{
-A vector of p-values, length being same as the number of outcomes
+A numeric vector of p-values, one for each outcome, obtained from the nonparametric nparLD test for longitudinal data.
 }
 \description{
 Performs a nonparametric analysis of longitudinal outcomes between treatment and placebo groups

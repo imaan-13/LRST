@@ -4,7 +4,7 @@
 \alias{discretize}
 \title{Discretize Continuous Data into discrete bins}
 \usage{
-discretize(X)
+discretize(X, xm, xs)
 }
 \arguments{
 \item{X}{Longitudinal Data with continuous outcomes}
@@ -14,14 +14,13 @@ discretize(X)
 \item{xs}{Standard deviation Matrix}
 }
 \value{
-Longitudinal Data with discretized outcomes
+A numeric array of the same size as X, with values 0–4 indicating bins relative to the mean ± SD at each time point. Baseline (first time point) is preserved.
 }
 \description{
 Converts continuous longitudinal outcomes into discrete bins based on their mean and standard deviation at each time point.
 }
 \examples{
 library(MASS)
-library(dplyr)
 xm = -t(cbind(
   c(0, 0.738, 1.313, 3.109, 4.525, 5.864, 7.338),
   c(0, 0.668, 3.975, 5.931, 8.259, 11.989, 13.976)
@@ -54,5 +53,6 @@ for(i in 1:ny){
 }
 X_c = X_placebo
 Y_c = X_dose_1
-discretize(X_c)
+X_d = discretize(X_c,xm,xs)
+X_d[,,1] # show first timepoint (you can inspect the full array in practice)
 }

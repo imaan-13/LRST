@@ -24,10 +24,10 @@ theoretical_power(alpha = 0.05, effect_size, nx, ny, K, T, C, D)
 \item{D}{Theoretical; D matrix}
 }
 \value{
-Theoretical Power
+A numeric value between 0 and 1 representing the theoretical power of the longitudinal rank sum test for the given effect size, sample sizes, and covariance matrices.
 }
 \description{
-Calculates the theoretical power of a longitudinal rank sum test when the covariance matrices𝐶and𝐷are known.
+Calculates the theoretical power of a longitudinal rank sum test when the covariance matrices \eqn{\mathbf{C}} and \eqn{\mathbf{D}} are known.
 }
 \examples{
 N = 500 # Total Number of Patients

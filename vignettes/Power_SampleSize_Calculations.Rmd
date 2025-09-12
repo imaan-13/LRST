@@ -1,0 +1,118 @@
+---
+title: "Power_SampleSize_Calculations"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Power_SampleSize_Calculations}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+
+In this section, we demonstrate two common scenarios in power analysis for longitudinal clinical trials using the Longitudinal Rank-Sum Test (LRST):
+
+Known sample size – calculating the power given a predefined number of patients in each group.
+
+Target power – determining the minimum sample size required to achieve a desired power.
+
+We use the theoretical relative treatment effect and covariance matrices under the Gaussianity assumption to perform these calculations.
+
+# Known sample size
+
+```{r setup}
+library(LRST)
+
+
+# Placebo mean matrix (K outcomes × T time points)
+xm = -t(cbind(c(0, 1.38507, 2.77014, 4.15521, 5.54028, 6.92535, 8.31042),
+              c(0, 2.65461, 5.30922, 7.96383, 10.61844, 13.27305, 15.92766)))
+
+# Placebo standard deviations
+xs = t(cbind(c(0, 4.79, 5.43, 6.54, 7.37, 8.15, 9.11),
+             c(0, 10.27, 12.85, 14.95, 15.35, 16.87, 18.19)))
+
+K = nrow(xm)      # Number of outcomes
+T = ncol(xm)      # Number of time points
+
+# Assume relative treatment effects
+alpha = 1
+beta = 1
+effect_size_1 = 2.21 * alpha / (T-1)
+effect_size_2 = 5.38 * beta / (T-1)
+
+# Theoretical treatment means
+ym = xm + t(cbind(c(0, rep(effect_size_1, T-1)),
+                c(0, rep(effect_size_2, T-1))))
+
+
+
+```
+
+## Theoretical C and D matrix 
+
+The covariance structure is crucial in longitudinal analysis. The C.gen function computes the C and D matrices under Gaussian assumptions.
+
+```{r}
+
+if (interactive()) {
+  # Local / pkgdown: real computation
+  C_D = C.gen(xm, ym, xs, corr = 0.5)
+  C = C_D$C
+  D = C_D$D
+} else {
+  # CRAN / non-interactive: random 6x6 matrices as placeholders
+  set.seed(123)  # reproducible random numbers
+  T_dim = 6      # number of outcomes / time points
+  C = matrix(rnorm(T_dim^2), nrow = T_dim)
+  D = matrix(rnorm(T_dim^2), nrow = T_dim)
+}
+
+
+```
+
+
+
+## Computing the Theoretical Relative Treatment Effect
+
+The theoretical relative treatment effect (theta_bar) quantifies the standardized difference between the treatment and control groups under the Gaussianity assumption. It summarizes the overall shift in outcomes caused by the treatment across all endpoints and time points.
+
+```{r}
+theta_bar = theta.bar.theo(xm, ym, xs)
+theta_bar
+```
+With the covariance matrices and the theoretical relative treatment effect computed, we can calculate the power of the study, given the sample size is known.
+```{r}
+
+# Sample sizes
+N = 500
+nx = 2/5*N
+ny = 3/5*N
+
+power = theoretical_power(alpha = 0.05, effect_size = theta_bar,
+                          nx = nx, ny = ny, K = K, T = T, C = C, D = D)
+power
+
+```
+
+# Determining sample size for a target power
+
+To plan a study with sufficient participants, we often want to determine the minimum total sample size required to achieve a specific power. The sampSize function in the LRST package allows us to do this.
+
+```{r}
+
+sampSize(pi = 0.8, xm = xm, ym = ym, alpha = 0.05, C = C, D = D, lambda = 2/3)
+
+```
+
+
+
+
+
+
+

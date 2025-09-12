@@ -9,7 +9,7 @@ library(MASS)
 #' @param corr Correlation between outcomes.
 #' @param n.iter Number of iterations
 #'
-#' @return C: Theoretical C under Gaussianity Assumption, D: Theoretical D under Gaussianity assumption
+#' @return C: Theoretical covariance matrix for the placebo group , D: Theoretical covariance matrix for the treatment group
 #' @export
 #'
 #' @examples
@@ -83,7 +83,7 @@ C.gen = function(xm, ym, xs, corr=0.5, n.iter= 1000){
 
 #' Theoretical Power when C and D are known
 #'
-#' Calculates the theoretical power of a longitudinal rank sum test when the covariance matrices𝐶and𝐷are known.
+#' Calculates the theoretical power of a longitudinal rank sum test when the covariance matrices \eqn{\mathbf{C}} and \eqn{\mathbf{D}} are known.
 #'
 #' @param alpha Size of the Test
 #' @param effect_size Theoretical Effect Size
@@ -94,7 +94,7 @@ C.gen = function(xm, ym, xs, corr=0.5, n.iter= 1000){
 #' @param C Theoretical C matrix
 #' @param D Theoretical; D matrix
 #'
-#' @return Theoretical Power
+#' @return A numeric value between 0 and 1 representing the theoretical power of the longitudinal rank sum test for the given effect size, sample sizes, and covariance matrices.
 #'
 #' @references
 #' Ghosh, D., Xu, X., Luo, S. (2025). Power and sample size calculation for multivariate longitudinal trials using the longitudinal rank sum test. arXiv preprint arXiv:2502.07152.
@@ -134,13 +134,44 @@ theoretical_power = function(alpha = 0.05, effect_size, nx, ny, K, T, C, D){
 #' @param D Theoretical D matrix
 #' @param lambda nx/ny where nx and ny are number of patients in the placebo and treatment groups respectively
 #'
-#' @return Minimum Sample Size
+#' @return A numeric value giving the estimated minimum total sample size required to achieve the specified power.
+#'
+#' @examples
+#' N = 500 # Total Number of Patients
+#' nx = 2/5*N # Number of patients in Placebo
+#' ny = 3/5*N # Number of patients in Treatment
+#' K = 2 # Number of Outcomes
+#' T = 6 # Number of visits other than baseline
+#'
+#' xm = -t(cbind(c(0, 0.738, 1.313, 3.109, 4.525, 5.864, 7.338),
+#'           c(0, 0.668, 3.975, 5.931, 8.259, 11.989, 13.976)))
+#'
+#' xs = t(cbind(c(0, 4.79, 5.43, 6.54, 7.37, 8.15, 9.11),
+#'           c(0, 10.27, 12.85, 14.95, 15.35, 16.87, 18.19)))
+#'
+#' alpha=1
+#' beta=1
+#' effect_size_1 = 2.21*alpha/6
+#' effect_size_2 = 5.38*beta/6
+#'
+#' ym = xm + t(cbind(c(0,(rep(effect_size_1,6))), c(0,(rep(effect_size_2,6)))))
+#
+#' C = matrix(rnorm(T^2), nrow = T)
+#' D = matrix(rnorm(T^2), nrow = T)
+#'
+#' pi=0.8
+#' alpha=0.05
+#' lambda=nx/ny
+#'
+#' sampSize(pi,xm,ym,alpha,C,D,lambda)
 #'
 #' @export
+
 
 sampSize = function(pi, xm, ym, alpha, C, D, lambda){
   mu1 = xm
   mu2 = ym
+
   v = ((qnorm(pi) + qnorm(1-alpha))/theta.bar.theo(mu1, mu2, xs))
   sum(C + lambda * D) * (v^2) * 4 * ((1 + lambda)/lambda) / (T^2)
 }
@@ -156,7 +187,7 @@ sampSize = function(pi, xm, ym, alpha, C, D, lambda){
 #' @param ym Treatment Mean
 #' @param xs Placebo Standard Deviation
 #' @param n.iter Number of iterations
-#' @return A numeric scalar giving the theoretical relative treatment effect size
+#' @return A numeric value representing the theoretical relative treatment effect size between treatment and placebo.
 #'\eqn{\bar{\theta}} under Gaussianity assumption.
 #'
 #' @examples
@@ -207,7 +238,7 @@ theta.bar.theo = function(xm, ym, xs, n.iter = 1000){
 #' @param Y_c Longitudinal Data for Treatment of dimension \eqn{(n_y, K, T)}, where \eqn{n_y} is the number of
 #' patients in the treatment group, K is the number of outcomes, and T is the number of time points
 #'
-#' @return C.hat gives estimated C matrix and D.hat gives estimated D matrix
+#' @return C.hat gives estimated covariance matrix from the placebo data and D.hat gives estimated covariance matrix from the treatment data
 #'
 #' @examples
 #' library(MASS)
@@ -317,7 +348,8 @@ C.gen.hat = function(X_c, Y_c){
 #' patients in the treatment group, K is the number of outcomes, and T is the number of time points
 #'
 #'
-#' @return Estimated Power from the data
+#' @return A numeric value between 0 and 1 representing the estimated power of the longitudinal rank sum test,
+#' calculated directly from the observed data.
 #'
 #' @examples
 #' library(MASS)

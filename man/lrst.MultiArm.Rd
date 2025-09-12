@@ -16,9 +16,11 @@ patients in the \eqn{i^{th}} treatment arm, K is the number of outcomes, and T i
 }
 \value{
 A list containing:
-\item{p}{The computed p-value}
-\item{v}{Proportion of times  higher dose was selected}
-\item{T}{Final test Statistic}
+\describe{
+  \item{p}{Estimated p-value for the test, computed via simulation.}
+  \item{v}{Index (or indices) of the treatment arm(s) with the highest test statistic.}
+  \item{T}{Final test statistic value used to compare arms against placebo.}
+  }
 }
 \description{
 Performs a non-parametric U-statistic test to compare multiple treatment arms against a placebo

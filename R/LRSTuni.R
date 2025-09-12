@@ -10,9 +10,9 @@
 #'
 #' @return A list containing:
 #' \itemize{
-#'   \item \code{T.stat}: Test Statistic
-#'   \item \code{T.sd}: Standard Error..
-#'   \item \code{p.value}: p-value
+#'   \item \code{T.stat}: The computed test statistic for comparing treatment versus placebo.
+#'   \item \code{T.sd}: Estimated standard error of the test statistic.
+#'   \item \code{p.value}: The p-value corresponding to the test statistic.
 #' }
 #'
 #' @examples
@@ -134,8 +134,8 @@ lrst.2arm = function(X_c,Y_c){
 #' patients in the placebo gorup, K is the number of outcomes, and T is the number of time points
 #' @param Y_c Longitudinal Data for Treatment of dimension (ny, K, T), where ny is the number of
 #' patients in the treatment gorup, K is the number of outcomes, and T is the number of time points
-#'
-#' @return A vector of p-values, length being same as the number of outcomes
+#' @return A numeric vector of p-values, one for each outcome, testing the treatment effect
+#'using linear mixed-effects models.
 #'
 #' @examples
 #' library(MASS)
@@ -207,7 +207,7 @@ lmmFun4 = function(X_c, Y_c){
 #' @param Y_c Longitudinal Data for Treatment of dimension \eqn{(n_y, K, T)}, where \eqn{n_y} is the number of
 #' patients in the treatment gorup, K is the number of outcomes, and T is the number of time points
 #'
-#' @return A vector of p-values, length being same as the number of outcomes
+#' @return  A numeric vector of p-values, one for each outcome, obtained from the nonparametric nparLD test for longitudinal data.
 #'
 #' @examples
 #' library(MASS)

@@ -14,7 +14,7 @@ patients in the placebo group, K is the number of outcomes, and T is the number 
 patients in the treatment group, K is the number of outcomes, and T is the number of time points}
 }
 \value{
-C.hat gives estimated C matrix and D.hat gives estimated D matrix
+C.hat gives estimated covariance matrix from the placebo data and D.hat gives estimated covariance matrix from the treatment data
 }
 \description{
 Estimates the covariance matrices \eqn{\mathbf{C}} and \eqn{\mathbf{D}} from observed longitudinal data.

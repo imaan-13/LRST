@@ -16,9 +16,9 @@ patients in the treatment group, K is the number of outcomes, and T is the numbe
 \value{
 A list containing:
 \itemize{
-  \item \code{T.stat}: Test Statistic
-  \item \code{T.sd}: Standard Error..
-  \item \code{p.value}: p-value
+  \item \code{T.stat}: The computed test statistic for comparing treatment versus placebo.
+  \item \code{T.sd}: Estimated standard error of the test statistic.
+  \item \code{p.value}: The p-value corresponding to the test statistic.
 }
 }
 \description{
